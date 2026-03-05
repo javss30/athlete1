@@ -1,0 +1,56 @@
+<%
+  const listItems = (athletes || [])
+    .map(
+      (a) => `
+      <tr>
+        <td>${a.fullName}</td>
+        <td>${a.sport}</td>
+        <td>${a.gradeLevel || ""}</td>
+        <td>${a.weightKg ?? ""}</td>
+        <td>${a.heightCm ?? ""}</td>
+        <td class="muted">${a.notes ? a.notes : ""}</td>
+      </tr>
+    `
+    )
+    .join("");
+
+  const body = `
+    <section class="row">
+      <div>
+        <h1>My Athletes</h1>
+        <p class="muted">${
+          currentUser && currentUser.role === "admin"
+            ? "Saved in MySQL and linked to your admin account."
+            : "List of athletes your school staff has recorded."
+        }</p>
+      </div>
+      ${
+        currentUser && currentUser.role === "admin"
+          ? `<div class="row__right"><a class="btn" href="/athletes/new">Add athlete</a></div>`
+          : ""
+      }
+    </section>
+
+    <section class="card">
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Sport</th>
+              <th>Grade</th>
+              <th>Weight (kg)</th>
+              <th>Height (cm)</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${athletes && athletes.length ? listItems : `<tr><td colspan="6" class="muted">No athletes yet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

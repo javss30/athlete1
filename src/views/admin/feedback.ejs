@@ -1,0 +1,51 @@
+<%
+  const rows = (feedback || [])
+    .map((f) => {
+      const hasResponse = !!f.response;
+      return `
+      <tr>
+        <td>${f.name}</td>
+        <td>${f.email}</td>
+        <td>${String(f.message).replaceAll("\n", "<br/>")}</td>
+        <td class="muted">${new Date(f.createdAt).toLocaleString()}</td>
+        <td>${hasResponse ? "Yes" : "No"}</td>
+        <td><a href="/admin/feedback/${f.id}">View / respond</a></td>
+      </tr>
+    `;
+    })
+    .join("");
+
+  const body = `
+    <section class="row">
+      <div>
+        <h1>All Feedback</h1>
+        <p class="muted">Up to the latest 200 messages.</p>
+      </div>
+      <div class="row__right">
+        <a class="btn btn--secondary" href="/admin">Back</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>When</th>
+              <th>Has response?</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${feedback && feedback.length ? rows : `<tr><td colspan="4" class="muted">No feedback yet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

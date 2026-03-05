@@ -1,0 +1,52 @@
+<%
+  const rows = (athletes || [])
+    .map(
+      (a) => `
+      <tr>
+        <td><a href="/admin/athletes/${a.id}">${a.fullName}</a></td>
+        <td>${a.sport}</td>
+        <td>${a.gradeLevel || ""}</td>
+        <td>${a.weightKg ?? ""}</td>
+        <td>${a.heightCm ?? ""}</td>
+        <td class="muted">${a.ownerName} (${a.ownerEmail})</td>
+        <td class="muted">${a.notes || ""}</td>
+      </tr>
+    `
+    )
+    .join("");
+
+  const body = `
+    <section class="row">
+      <div>
+        <h1>All Athletes</h1>
+        <p class="muted">Up to the latest 200 athlete records.</p>
+      </div>
+      <div class="row__right">
+        <a class="btn btn--secondary" href="/admin">Back</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Sport</th>
+              <th>Grade</th>
+              <th>Weight</th>
+              <th>Height</th>
+              <th>Owner</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${athletes && athletes.length ? rows : `<tr><td colspan="7" class="muted">No athletes yet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

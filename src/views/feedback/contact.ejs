@@ -1,0 +1,70 @@
+<%
+  const safeErrors = typeof errors === "undefined" ? [] : errors;
+  const safeForm = typeof form === "undefined" ? {} : form;
+  const errs = safeErrors.map((e) => `<li>${e.msg}</li>`).join("");
+  const list = (previous || [])
+    .map((f) => {
+      const created = new Date(f.createdAt).toLocaleString();
+      const responded = f.respondedAt ? new Date(f.respondedAt).toLocaleString() : null;
+      return `
+        <tr>
+          <td class="muted">${created}</td>
+          <td>${String(f.message).replaceAll("\n", "<br/>")}</td>
+          <td>${
+            f.response
+              ? `<div>${String(f.response).replaceAll("\n", "<br/>")}</div><div class="muted">— ${
+                  f.responderName || "Admin"
+                } ${responded ? `(${responded})` : ""}</div>`
+              : "<span class='muted'>No response yet</span>"
+          }</td>
+        </tr>
+      `;
+    })
+    .join("");
+  const body = `
+    <section class="card card--narrow">
+      <h1>Contact / Feedback</h1>
+      <p class="muted">This saves your message into the MySQL database.</p>
+      ${safeErrors.length ? `<div class="alert alert--error"><ul>${errs}</ul></div>` : ""}
+      <form method="post" action="/contact" class="form">
+        <label>
+          Name
+          <input name="name" type="text" value="${safeForm.name || ""}" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" value="${safeForm.email || ""}" required />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="6" required>${safeForm.message || ""}</textarea>
+        </label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+    ${
+      previous && previous.length
+        ? `
+    <section class="card" style="margin-top:16px;">
+      <h2>Your previous messages</h2>
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Sent at</th>
+              <th>Message</th>
+              <th>Admin response</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list}
+          </tbody>
+        </table>
+      </div>
+    </section>`
+        : ""
+    }
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

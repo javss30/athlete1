@@ -1,0 +1,71 @@
+<%
+  const feedbackList = (recentFeedback || [])
+    .map(
+      (f) => `
+      <tr>
+        <td>${f.name}</td>
+        <td>${f.email}</td>
+        <td class="muted">${f.messagePreview}</td>
+        <td class="muted">${new Date(f.createdAt).toLocaleString()}</td>
+      </tr>
+    `
+    )
+    .join("");
+
+  const body = `
+    <section class="row">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Visible only to users with the admin role.</p>
+      </div>
+      <div class="row__right">
+        <a class="btn btn--secondary" href="/admin/athletes">View athletes</a>
+        <a class="btn" href="/admin/feedback">View feedback</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Total users</h3>
+        <p class="big">${stats.userCount}</p>
+      </div>
+      <div class="card">
+        <h3>Total athletes</h3>
+        <p class="big">${stats.athleteCount}</p>
+      </div>
+      <div class="card">
+        <h3>Tip</h3>
+        <p class="muted">Create an admin user via the SQL seed in the README.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <section class="row">
+        <div>
+          <h2>Recent feedback</h2>
+          <p class="muted">Showing the latest 10 messages.</p>
+        </div>
+        <div class="row__right">
+          <a class="btn btn--small btn--secondary" href="/admin/feedback">View all</a>
+        </div>
+      </section>
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${recentFeedback && recentFeedback.length ? feedbackList : `<tr><td colspan="4" class="muted">No feedback yet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

@@ -1,0 +1,46 @@
+<%
+  const f = feedback;
+  const safeForm = typeof form === "undefined" ? {} : form;
+  const safeErrors = typeof errors === "undefined" ? [] : errors;
+  const errs = safeErrors.map((e) => `<li>${e.msg}</li>`).join("");
+  const body = `
+    <section class="row">
+      <div>
+        <h1>Feedback from ${f.name}</h1>
+        <p class="muted">${f.email}</p>
+      </div>
+      <div class="row__right">
+        <a class="btn btn--secondary" href="/admin/feedback">Back to all feedback</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Original message</h3>
+      <p class="muted">${new Date(f.createdAt).toLocaleString()}</p>
+      <p>${String(f.message).replaceAll("\n", "<br/>")}</p>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h3>Admin response</h3>
+      ${
+        f.response
+          ? `<p>${String(f.response).replaceAll("\n", "<br/>")}</p>
+             <p class="muted">— ${f.responderName || "Admin"}${
+              f.respondedAt ? ` (${new Date(f.respondedAt).toLocaleString()})` : ""
+            }</p>`
+          : "<p class='muted'>No response has been sent yet.</p>"
+      }
+      <hr style="margin:16px 0;opacity:.25;" />
+      ${safeErrors.length ? `<div class="alert alert--error"><ul>${errs}</ul></div>` : ""}
+      <form method="post" action="/admin/feedback/${f.id}/respond" class="form">
+        <label>
+          New response (this will be visible to the athlete)
+          <textarea name="response" rows="5" required>${safeForm.response || f.response || ""}</textarea>
+        </label>
+        <button class="btn" type="submit">Save response</button>
+      </form>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

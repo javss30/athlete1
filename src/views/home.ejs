@@ -1,0 +1,38 @@
+<%
+  const body = `
+    <section class="hero">
+      <h1>School Athlete Monitoring System</h1>
+      <p>Precision Tracking for the Next Generation of Champions.</p>
+      <div class="hero__actions">
+        ${currentUser ? `<a class="btn" href="/athletes">Go to Athletes</a>` : `<a class="btn" href="/register">Get Started</a>`}
+        <a class="btn btn--secondary" href="/contact">Send Feedback</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card card--media">
+        <img class="card__media" src="/cec.jpg" alt="Athlete motivation" />
+        <div class="card__content">
+          <h3>Show up every day</h3>
+          <p class="muted">Discipline beats motivation — one session at a time.</p>
+        </div>
+      </div>
+      <div class="card card--media">
+        <img class="card__media" src="/cec1.jpg" alt="Training and performance" />
+        <div class="card__content">
+          <h3>Train with purpose</h3>
+          <p class="muted">Track your work. Improve your performance. Repeat.</p>
+        </div>
+      </div>
+      <div class="card card--media">
+        <img class="card__media" src="/cec2.jpg" alt="Team support" />
+        <div class="card__content">
+          <a class="btn btn--small btn--secondary" href="/contact">Send feedback</a>
+          <p class="muted">House of the Champions.</p>
+        </div>
+      </div>
+    </section>
+  `;
+%>
+<%- include("partials/layout", { title, body }) %>
+

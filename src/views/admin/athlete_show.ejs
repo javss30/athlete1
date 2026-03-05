@@ -1,0 +1,37 @@
+<%
+  const a = athlete;
+  const body = `
+    <section class="row">
+      <div>
+        <h1>${a.fullName}</h1>
+        <p class="muted">Detailed athlete profile (admin-only view).</p>
+      </div>
+      <div class="row__right">
+        <a class="btn btn--secondary" href="/admin/athletes">Back to all athletes</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Core info</h3>
+        <p><strong>Sport:</strong> ${a.sport}</p>
+        <p><strong>Grade level:</strong> ${a.gradeLevel || "—"}</p>
+        <p><strong>Notes:</strong> ${a.notes || "—"}</p>
+      </div>
+      <div class="card">
+        <h3>Measurements</h3>
+        <p><strong>Weight (kg):</strong> ${a.weightKg ?? "—"}</p>
+        <p><strong>Height (cm):</strong> ${a.heightCm ?? "—"}</p>
+        <p class="muted">Created at: ${new Date(a.createdAt).toLocaleString()}</p>
+      </div>
+      <div class="card">
+        <h3>Linked user</h3>
+        <p><strong>Name:</strong> ${a.ownerName}</p>
+        <p><strong>Email:</strong> ${a.ownerEmail}</p>
+        <p><strong>Role:</strong> ${a.ownerRole}</p>
+      </div>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title ? `${title} • Athlete Monitoring` : "Athlete Monitoring" %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="/">Athlete Monitoring</a>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/contact">Contact</a>
+          <% if (currentUser) { %>
+            <% if (currentUser.role === "admin") { %>
+              <a href="/athletes">Athletes</a>
+              <a href="/admin">Admin</a>
+            <% } else { %>
+              <a href="/workouts">My work out plan</a>
+            <% } %>
+            <form action="/logout" method="post" class="inline">
+              <button class="linklike" type="submit">Logout</button>
+            </form>
+          <% } else { %>
+            <a href="/login-athlete">Athlete Login</a>
+            <a href="/login-admin">Admin Login</a>
+            <a class="btn btn--small" href="/register">Athlete Register</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <% const flashItems = typeof consumeFlash === "function" ? consumeFlash() : []; %>
+      <% if (flashItems.length) { %>
+        <section class="flash">
+          <% flashItems.forEach((f) => { %>
+            <div class="flash__item flash__item--<%= f.type %>"><%= f.message %></div>
+          <% }) %>
+        </section>
+      <% } %>
+
+      <%- body %>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© <%= new Date().getFullYear() %> CEC School Athlete Monitoring</span>
+      </div>
+    </footer>
+  </body>
+</html>
+

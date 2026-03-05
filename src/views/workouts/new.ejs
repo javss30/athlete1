@@ -1,0 +1,45 @@
+<%
+  const safeErrors = typeof errors === "undefined" ? [] : errors;
+  const safeForm = typeof form === "undefined" ? {} : form;
+  const errs = safeErrors.map((e) => `<li>${e.msg}</li>`).join("");
+  const body = `
+    <section class="card card--narrow">
+      <h1>Log workout or game</h1>
+      <p class="muted">Record practices and games so you can review your performance later.</p>
+      ${safeErrors.length ? `<div class="alert alert--error"><ul>${errs}</ul></div>` : ""}
+      <form method="post" action="/workouts" class="form">
+        <label>
+          Date
+          <input name="sessionDate" type="date" value="${safeForm.sessionDate || ""}" required />
+        </label>
+        <label>
+          Type
+          <select name="kind" required>
+            <option value="">Select one</option>
+            <option value="practice"${safeForm.kind === "practice" ? " selected" : ""}>Practice</option>
+            <option value="game"${safeForm.kind === "game" ? " selected" : ""}>Game</option>
+          </select>
+        </label>
+        <label>
+          Opponent / team (optional)
+          <input name="opponent" type="text" value="${safeForm.opponent || ""}" />
+        </label>
+        <label>
+          Focus (optional, e.g. shooting, conditioning)
+          <input name="focus" type="text" value="${safeForm.focus || ""}" />
+        </label>
+        <label>
+          Score / result (optional)
+          <input name="score" type="text" value="${safeForm.score || ""}" />
+        </label>
+        <label>
+          Notes (optional)
+          <textarea name="notes" rows="4">${safeForm.notes || ""}</textarea>
+        </label>
+        <button class="btn" type="submit">Save session</button>
+      </form>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+

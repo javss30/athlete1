@@ -1,0 +1,55 @@
+<%
+  const items = (workouts || [])
+    .map((w) => {
+      const date = new Date(w.sessionDate || w.createdAt).toLocaleDateString();
+      return `
+      <tr>
+        <td>${date}</td>
+        <td>${w.kind === "game" ? "Game" : "Practice"}</td>
+        <td>${w.opponent || "—"}</td>
+        <td>${w.focus || "—"}</td>
+        <td>${w.score || "—"}</td>
+        <td class="muted">${w.notes || ""}</td>
+      </tr>
+    `;
+    })
+    .join("");
+
+  const body = `
+    <section class="row">
+      <div>
+        <h1>My work out plan</h1>
+        <p class="muted">Track practices and games to improve your performance.</p>
+      </div>
+      <div class="row__right">
+        <a class="btn" href="/workouts/new">Add session</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Opponent / team</th>
+              <th>Focus</th>
+              <th>Score / result</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              workouts && workouts.length
+                ? items
+                : `<tr><td colspan="6" class="muted">No sessions logged yet. Click “Add session” to start tracking your workouts.</td></tr>`
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+%>
+<%- include("../partials/layout", { title, body }) %>
+
